@@ -1,6 +1,7 @@
 import type { Bowl, Hand, Session, StrikeEvent } from "../domain/types";
 import { Clock } from "../lib/clock";
 import { activeForHand, nextForHand, circleSvg, ringDashoffset, CIRCUMFERENCE } from "./render";
+import { addFavorite } from "../storage/store";
 
 export interface PlayerHandle {
   el: HTMLElement;
@@ -36,6 +37,7 @@ export function mountPlayer(
     <div class="rotate-hint">Rotate your device to landscape 🔄</div>
     <div class="player-controls">
       <button class="pause">Pause</button>
+      <button class="save">Save</button>
       <button class="end">End</button>
     </div>`;
 
@@ -88,6 +90,10 @@ export function mountPlayer(
   pauseBtn.onclick = () => {
     if (clock.running) { clock.pause(); pauseBtn.textContent = "Resume"; }
     else { clock.resume(); pauseBtn.textContent = "Pause"; }
+  };
+  el.querySelector<HTMLButtonElement>(".save")!.onclick = () => {
+    const name = prompt("Name this session", "My session");
+    if (name) addFavorite(name, session);
   };
   el.querySelector<HTMLButtonElement>(".end")!.onclick = () => { cleanup(); onExit(); };
 
