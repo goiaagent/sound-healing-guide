@@ -1,7 +1,10 @@
 import { defineConfig } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig({
+// On GitHub Pages the app is served from /sound-healing-guide/.
+// Locally (dev) it's served from root.
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "/sound-healing-guide/" : "/",
   plugins: [
     VitePWA({
       registerType: "autoUpdate",
@@ -21,4 +24,4 @@ export default defineConfig({
     }),
   ],
   test: { globals: true, environment: "jsdom" },
-});
+}));
